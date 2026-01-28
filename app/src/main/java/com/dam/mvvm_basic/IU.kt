@@ -24,11 +24,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import java.util.Timer
 
 /**
  * Interfaz de usuario
  * Modificado desde Code
  */
+
 
 @Composable
 fun IU(miViewModel: MyViewModel) {
@@ -37,9 +43,13 @@ fun IU(miViewModel: MyViewModel) {
 
     // botones en horizontal
     Column(
-        modifier= Modifier.fillMaxWidth().fillMaxHeight().padding(20.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceAround)
+        verticalArrangement = Arrangement.SpaceAround
+    )
     {
         Column {
             Row {
@@ -78,11 +88,12 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     Button(
         enabled = _activo,
         // utilizamos el color del enum
-        colors =  ButtonDefaults.buttonColors(enum_color.color),
+        colors = ButtonDefaults.buttonColors(enum_color.color),
         onClick = {
+            miViewModel.logicaContador()
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
-                  },
+        },
         modifier = Modifier
             .size((80).dp, (40).dp)
     ) {
@@ -91,8 +102,10 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     }
 }
 
+
 @Composable
 fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
+
 
     // para que sea mas facil la etiqueta del log
     val TAG_LOG = "miDebug"

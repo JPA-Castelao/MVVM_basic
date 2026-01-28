@@ -3,14 +3,17 @@ package com.dam.mvvm_basic
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class MyViewModel(): ViewModel() {
+class MyViewModel() : ViewModel() {
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
+    var contador: Int = 0
+    var cuenta: Job? = null
 
     // estados del juego
     // usamos LiveData para que la IU se actualice
@@ -37,6 +40,33 @@ class MyViewModel(): ViewModel() {
         Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoActual.value}")
         actualizarNumero(_numbers.value)
     }
+
+    fun logicaContador() {
+        if (cuenta?.isActive == true) {
+            cuenta?.cancel()
+        } else {
+            cuenta()
+        }
+
+
+    }
+
+    fun cuenta() {
+        contador = 0;
+        var valorMaximo: Int
+        cuenta = viewModelScope.launch {
+            while (true) {
+                delay(1000)
+                contador++
+                Log.d("CONTADOR BOTON", "SEGUNDOS TRANSCURRIDOS:${contador}")
+
+            }
+            valorMaximo = contador
+            Log.d("CONTADOR BOTON", "VALOR MÁXIMO DEL ÚLTIMO CONTADOR:${valorMaximo}")
+
+        }
+    }
+
 
     fun actualizarNumero(numero: Int) {
         Log.d(TAG_LOG, "actualizamos numero en Datos - Estado: ${estadoActual.value}")
