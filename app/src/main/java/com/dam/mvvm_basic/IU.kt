@@ -116,6 +116,7 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
             miViewModel.colorActual.value = enum_color
 
 
+
         },
         modifier = Modifier
             .size((80).dp, (40).dp)
