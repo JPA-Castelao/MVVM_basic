@@ -7,7 +7,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class MyViewModel(): ViewModel() {
+class MyViewModel() : ViewModel() {
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
@@ -16,6 +16,9 @@ class MyViewModel(): ViewModel() {
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
     val estadoActual = MutableStateFlow(Estados.INICIO)
+    val colorActual = MutableStateFlow(Colores.CLASE_AMARILLO)
+
+
 
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar

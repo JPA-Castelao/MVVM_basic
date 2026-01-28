@@ -1,17 +1,24 @@
 package com.dam.mvvm_basic
 
+import android.R
+import android.R.attr.text
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,6 +36,21 @@ import androidx.compose.runtime.collectAsState
  * Interfaz de usuario
  * Modificado desde Code
  */
+@Composable
+fun cuadroEstados(miViewModel: MyViewModel, botonPulsado: Colores) {
+
+    var color by remember {
+        mutableStateOf(botonPulsado.color)
+    }
+    Box(
+        modifier = Modifier
+            .background(color)
+            .size(100.dp)
+    )
+
+
+}
+
 
 @Composable
 fun IU(miViewModel: MyViewModel) {
@@ -37,9 +59,13 @@ fun IU(miViewModel: MyViewModel) {
 
     // botones en horizontal
     Column(
-        modifier= Modifier.fillMaxWidth().fillMaxHeight().padding(20.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceAround)
+        verticalArrangement = Arrangement.SpaceAround
+    )
     {
         Column {
             Row {
@@ -56,6 +82,11 @@ fun IU(miViewModel: MyViewModel) {
                 // creo un boton amarillo
                 Boton(miViewModel, Colores.CLASE_AMARILLO)
             }
+            Row {
+                cuadroEstados(miViewModel, miViewModel.colorActual.value)
+
+            }
+
         }
         // creao boton Start
         Boton_Start(miViewModel, Colores.CLASE_START)
@@ -78,11 +109,14 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     Button(
         enabled = _activo,
         // utilizamos el color del enum
-        colors =  ButtonDefaults.buttonColors(enum_color.color),
+        colors = ButtonDefaults.buttonColors(enum_color.color),
         onClick = {
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
-                  },
+            miViewModel.colorActual.value = enum_color
+
+
+        },
         modifier = Modifier
             .size((80).dp, (40).dp)
     ) {
